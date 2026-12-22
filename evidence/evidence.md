@@ -52,6 +52,24 @@ Slots 2351 x 1.88 MiB, pool 1367 pages (262,464 positions), two 964 MiB stages b
 - IQ dequant half2 rewrite: IQ3_S -6%, IQ3_XXS +11%, changed numerics -> reverted
 - restoring the 1026 lent slots after prefill: ~2 GB copy ~170 ms, not worth the cold-decode gain
 
+## Follow-up tuning (commit 46f7e97)
+
+8K production configuration (tp1-fnext-mtp-config.json, MTP K=8, spec 8), same machine, same prompts:
+
+| Case | Before (stage 800, fast path off with MTP) | After (stage 1300, fast path with draft layer) |
+| --- | --- | --- |
+| zh_prose (40 tok) TTFT / decode | 5.0-5.2 s / 57.6-59.8 tok/s | **1.15 s** / 59.6 tok/s |
+| en_code (47 tok) TTFT / decode | 6.6-6.7 s / 62.1-63.5 tok/s | **0.78 s** / 64.0 tok/s |
+| math (67 tok) TTFT / decode | 7.4-7.6 s / 50.3-51.4 tok/s | **1.01 s** / 53.4 tok/s |
+| mid_prompt (3055 tok) TTFT | 6.2 s (487 tok/s) | **3.83 s (797 tok/s)** |
+| long_prompt (6175 tok) TTFT | 9.0 s (686 tok/s) | **4.30 s (1,435 tok/s)** |
+
+Changes: `FNX_PF_STAGE_MIB` default 800 -> 1300 (stages cap at 955 MiB each, borrow 1018 slots 1489..2507, decode
+unchanged); the `FNX_PF_FAST_ROWS` decode-window path now runs with a draft layer, calling `draft(n, true, 0, next,
+pos_, nullptr, false)` after each verify window so the draft layer's K/V and QSA rows over the prompt positions match
+a prompt read's (source: the window's residual rows `b.R`, paired with the tokens after them). Quality gate after the
+change: 10/10 (`quality_fastmtp.json`), raw benchmarks `ab_fastmtp.json`, `ab_st1300.json`.
+
 ## Repository checks
 
 - tools/check_stderr_logging.sh: ok

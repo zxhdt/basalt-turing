@@ -1,0 +1,192 @@
+[
+ {
+  "content": "\n\n混合专家模型（MoE）是一种神经网络架构，它将模型拆分为多个专门的“专家”子网络，每个专家负责处理特定类型的数据或任务。\n\n通过一个“门控网络”动态路由输入数据，MoE 能够根据输入特征选择最合适的少数专家进行处理，从而在保持模型总容量巨大的同时，显著降低每次推理的计算成本。\n\n这种稀疏激活机制使得 MoE 能够在不增加计算负担的前提下，轻松扩展模型参数量，从而提升模型的性能和效率。",
+  "reasoning": "",
+  "usage": {
+   "prompt_tokens": 35,
+   "completion_tokens": 107,
+   "total_tokens": 142,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "dt": 2.61,
+  "name": "zh_explain",
+  "max_tokens": 160,
+  "thinking": false
+ },
+ {
+  "content": "\n\n```python\ndef fibonacci(n):\n    if n <= 0:\n        return 0\n    if n == 1:\n        return 1\n    a, b = 0, 1\n    for _ in range(2, n + 1):\n        a, b = b, a + b\n    return b\n```",
+  "reasoning": "",
+  "usage": {
+   "prompt_tokens": 41,
+   "completion_tokens": 77,
+   "total_tokens": 118,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "dt": 1.9,
+  "name": "en_code",
+  "max_tokens": 192,
+  "thinking": false
+ },
+ {
+  "content": "\n\n7006652",
+  "reasoning": "",
+  "usage": {
+   "prompt_tokens": 40,
+   "completion_tokens": 9,
+   "total_tokens": 49,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "dt": 0.75,
+  "name": "math",
+  "max_tokens": 64,
+  "thinking": false
+ },
+ {
+  "content": "\n\n这是一个经典的“鸡兔同笼”问题。我们可以通过**假设法**或**方程法**来解决。以下是详细的推理过程：\n\n### 方法一：假设法（逻辑推理）\n\n1.  **假设全是鸡**：\n    如果笼子里 35 只动物全是鸡，那么脚的总数应该是：\n    $$35 \\times 2 = 70 \\text{ 只脚}$$\n\n2.  **比较差异**：\n    实际有 94 只脚，比假设的情况多了：\n    $$94 - 70 = 24 \\text{ 只脚}$$\n\n3.  **分析原因**：\n    每把一只鸡换成一只兔，脚的数量就会增加 $4 - 2 = 2$ 只。\n    因为兔子比鸡多 2 只脚。\n\n4.  **计算兔子的数量**：\n    多出来的 24 只脚，是因为有若干只兔子。所以兔子的",
+  "reasoning": "",
+  "usage": {
+   "prompt_tokens": 54,
+   "completion_tokens": 220,
+   "total_tokens": 274,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "dt": 3.99,
+  "name": "logic",
+  "max_tokens": 220,
+  "thinking": false
+ },
+ {
+  "content": "\n\n秋日的山谷，是一场静默的燃烧。层林尽染，枫红与杏黄交织成斑斓的锦缎，铺陈在起伏的山脊之上。晨雾如轻纱般缠绕着苍翠的松林，阳光穿透薄霭，将斑驳的光影洒在蜿蜒的溪涧。风过处，落叶翩跹，似蝶舞般轻盈坠落，发出细微的沙沙声，那是季节更迭的低语。远山如黛，近水含烟，整个山谷沉浸在一种辽阔而深邃的宁静中，仿佛时间在此刻凝固，只余下天地间的呼吸与回响。",
+  "reasoning": "",
+  "usage": {
+   "prompt_tokens": 37,
+   "completion_tokens": 133,
+   "total_tokens": 170,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "dt": 2.94,
+  "name": "zh_prose",
+  "max_tokens": 220,
+  "thinking": false
+ },
+ {
+  "content": "\n\nThe weather is nice today. Let’s go for a walk in the park.",
+  "reasoning": "",
+  "usage": {
+   "prompt_tokens": 38,
+   "completion_tokens": 18,
+   "total_tokens": 56,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "dt": 0.92,
+  "name": "instruct",
+  "max_tokens": 80,
+  "thinking": false
+ },
+ {
+  "content": "\n\n```json\n[\n  {\n    \"name\": \"广东省\",\n    \"abbreviation\": \"粤\"\n  },\n  {\n    \"name\": \"江苏省\",\n    \"abbreviation\": \"苏\"\n  },\n  {\n    \"name\": \"山东省\",\n    \"abbreviation\": \"鲁\"\n  }\n]\n```",
+  "reasoning": "",
+  "usage": {
+   "prompt_tokens": 38,
+   "completion_tokens": 76,
+   "total_tokens": 114,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "dt": 1.8,
+  "name": "json",
+  "max_tokens": 120,
+  "thinking": false
+ },
+ {
+  "content": "\n\n7391",
+  "reasoning": "",
+  "usage": {
+   "prompt_tokens": 3464,
+   "completion_tokens": 6,
+   "total_tokens": 3470,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "dt": 3.96,
+  "name": "needle_3k",
+  "max_tokens": 24,
+  "thinking": false
+ },
+ {
+  "content": "\n\n7391",
+  "reasoning": "",
+  "usage": {
+   "prompt_tokens": 6439,
+   "completion_tokens": 6,
+   "total_tokens": 6445,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0
+   }
+  },
+  "dt": 4.54,
+  "name": "needle_6k",
+  "max_tokens": 24,
+  "thinking": false
+ },
+ {
+  "content": "\n\n9.9 更大。\n\n简要推理：比较小数时先看整数部分，都是 9；再看十分位，9.9 的十分位是 9，9.11 的十分位是 1，所以 9.9 > 9.11。",
+  "reasoning": "\nWe need answer user in Chinese. Need solve: 9.11 vs 9.9 which larger? Need brief reasoning. Ambiguity: decimal numbers? 9.11 = nine point one one, 9.9 = nine point nine. Compare tenths: 9.9 has 9 tenths, 9.11 has 1 tenth, so 9.9 larger. But if dates? 9.11 could September 11, 9.9 September 9? But likely numeric\n\nI have thought about this long enough; time to give my answer.",
+  "usage": {
+   "prompt_tokens": 40,
+   "completion_tokens": 190,
+   "total_tokens": 230,
+   "prompt_tokens_details": {
+    "cached_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 128
+   }
+  },
+  "dt": 4.04,
+  "name": "think_cmp",
+  "max_tokens": 256,
+  "thinking": true
+ }
+]
