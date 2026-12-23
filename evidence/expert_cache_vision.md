@@ -61,3 +61,12 @@ Image accuracy checks (OpenAI-compatible API, `_t_vis.py` / `_t_vis3.py`):
 - `python -m py_compile tools/tp2_engine.py serve/engine/process_control.py` -> ok
 - `ninja -C build-1 basalt-tp2` and `ninja -C build-fnext basalt-tp2` (Release, sm_75, CUDA 12.8) -> built and
   linked; both presets restarted and served text and image requests.
+
+## Console expert map (Qwen4)
+
+Qwen4-35B-A3B 8K decode, greedy, 3 runs each, zh / en:
+- `FNX_ROUTE_COUNT=1` (real XMAP counts): 135.5-136.2 / 173.1-174.9 tok/s (11.82-11.88 / 13.81-13.82 ms a round).
+- `FNX_ROUTE_COUNT=0`: 137.2-140.6 / 176.3-178.5 tok/s (11.67-11.69 / 13.63-13.68 ms a round).
+- Flicker XMAP, no route counting (final): 137.2-137.8 / 176.3-178.5 tok/s.
+- `/metrics` `experts_map` after requests: `tier` all 0 (100% VRAM), `recent` changed in 521 of 576 cells between
+  two requests; image and long-context requests still correct.
